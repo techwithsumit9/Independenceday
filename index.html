@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Independence Day Surprise — Jai Hind 🇮🇳</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --saffron:#FF9933;
+      --white:#FFFFFF;
+      --green:#138808;
+      --accent:#0b6b3a;
+    }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: "Segoe UI", Roboto, system-ui;
+      background: linear-gradient(135deg,var(--saffron) 0%, var(--white) 50%, var(--green) 100%);
+      padding:20px;
+    }
+    .card{
+      width:100%;
+      max-width:720px;
+      background:rgba(255,255,255,0.95);
+      border-radius:14px;
+      padding:20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      backdrop-filter: blur(6px);
+    }
+    .flag-area{
+      display:flex;
+      justify-content:center;
+      margin-bottom:18px;
+    }
+    .pole{
+      width:6px;
+      background:#444;
+      border-radius:4px;
+      margin-right:10px;
+      height:160px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    .flag {
+      width:320px;
+      max-width:70%;
+      height:160px;
+      animation: floatFlag 3.2s ease-in-out infinite;
+    }
+    @keyframes floatFlag{
+      0%   { transform: translateX(0px)  rotateZ(0.2deg); }
+      25%  { transform: translateX(4px)  rotateZ(0deg); }
+      50%  { transform: translateX(0px)  rotateZ(-0.2deg); }
+      75%  { transform: translateX(-4px) rotateZ(0deg); }
+      100% { transform: translateX(0px)  rotateZ(0.2deg); }
+    }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      cursor:pointer;
+      border-radius:999px;
+      padding:10px 18px;
+      font-weight:700;
+      transition: transform .18s ease, box-shadow .18s ease;
+      border:2px solid rgba(0,0,0,0.06);
+      outline:none;
+    }
+    .btn:active { transform: translateY(2px) scale(.98); }
+    .btn-primary{
+      color:#fff;
+      background: linear-gradient(90deg,var(--saffron),#F7F7F7,var(--green));
+      border:none;
+    }
+    .btn-green { background: var(--green); color:white; border: none; }
+    .btn-orange { background: var(--saffron); color:white; border: none; }
+    .share-group { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:14px; }
+    .share-btn { padding:8px 12px; border-radius:999px; font-weight:600; color:white; text-decoration:none; display:inline-flex; gap:8px; align-items:center; }
+    .whatsapp { background:#25D366; }
+    .facebook { background:#1877F2; }
+    .twitter { background:#1DA1F2; }
+    .input {
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid rgba(0,0,0,0.08);
+      font-size:15px;
+      margin-bottom:10px;
+      box-sizing:border-box;
+    }
+    @media (max-width:520px){
+      .flag{ height:120px; }
+      .pole{ height:120px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="text-center text-lg font-bold text-green-900 mb-4">
+      🇮🇳 Independence Day Surprise — Jai Hind 🇮🇳
+    </h1>
+
+    <div class="flag-area">
+      <div class="pole"></div>
+      <svg class="flag" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="480" height="100" fill="#FF9933"/>
+        <rect x="0" y="100" width="480" height="100" fill="#FFFFFF"/>
+        <rect x="0" y="200" width="480" height="100" fill="#138808"/>
+        <!-- Ashoka Chakra -->
+        <g transform="translate(240,150) scale(1)">
+          <circle cx="0" cy="0" r="40" fill="none" stroke="#0B5394" stroke-width="3" />
+          <circle cx="0" cy="0" r="3" fill="#0B5394" />
+          <g stroke="#0B5394" stroke-width="2">
+            <!-- 24 spokes -->
+            ${Array.from({length: 24}).map((_,i)=>`<line x1="0" y1="-40" x2="0" y2="-3" transform="rotate(${i*15})" />`).join('')}
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <p class="text-center text-green-900 font-semibold mb-2">Proud to be an Indian — Jai Hind! 🇮🇳</p>
+    <input id="sender" class="input" placeholder="Yahan apna naam likhein..." />
+    <button id="revealBtn" class="btn btn-primary w-full justify-center">🎊 Tap to Reveal Surprise</button>
+    <div class="flex gap-2 flex-wrap justify-center mt-2">
+      <button id="giftBtn" class="btn btn-orange">🎁 Claim Gift</button>
+      <button id="downloadBtn" class="btn btn-green">⬇️ Download Flag</button>
+    </div>
+    <p id="wishText" class="text-center font-bold text-orange-800 min-h-[28px] mt-2"></p>
+    <div class="share-group">
+      <a id="whatsapp" class="share-btn whatsapp" href="#">📲 WhatsApp</a>
+      <a id="facebook" class="share-btn facebook" href="#">👍 Facebook</a>
+      <a id="twitter" class="share-btn twitter" href="#">🐦 Twitter</a>
+    </div>
+  </main>
+
+  <script>
+    const revealBtn = document.getElementById('revealBtn');
+    const giftBtn = document.getElementById('giftBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const senderInput = document.getElementById('sender');
+    const wishText = document.getElementById('wishText');
+    const whatsapp = document.getElementById('whatsapp');
+    const facebook = document.getElementById('facebook');
+    const twitter = document.getElementById('twitter');
+
+    revealBtn.addEventListener('click', function(){
+      const name = senderInput.value.trim();
+      const url = window.location.href;
+      if(name){
+        wishText.textContent = `${name} ki taraf se Independence Day ki hardik shubhkamnayein! 🇮🇳`;
+      } else {
+        wishText.textContent = `Independence Day ki hardik shubhkamnayein! 🇮🇳`;
+      }
+      const text = `${name ? name + " ne" : "Maine"} aapko Independence Day ki badhai di — Jai Hind! 🇮🇳\nDekho yeh surprise: ${url}`;
+      whatsapp.href = "https://wa.me/?text=" + encodeURIComponent(text);
+      facebook.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(text);
+      twitter.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+    });
+
+    // ✅ Apna affiliate link yahan daalein
+    giftBtn.addEventListener('click', ()=> 
+      window.open("https://amzn.to/40Z8vko", "_blank", "noopener")
+    );
+
+    downloadBtn.addEventListener('click', function(){
+      const svg = document.querySelector('.flag-area svg');
+      if(!svg) return alert('SVG nahi mila.');
+      const serializer = new XMLSerializer();
+      let source = '<?xml version="1.0" standalone="no"?>\r\n' + serializer.serializeToString(svg);
+      const blob = new Blob([source], {type: 'image/svg+xml;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'indian-flag.svg';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    [whatsapp, facebook, twitter].forEach(a => {
+      a.href = '#';
+      a.addEventListener('click', function(e){
+        if(this.href === '#'){
+          e.preventDefault();
+          wishText.textContent = 'Pehle "Tap to Reveal Surprise" karein, phir share karein.';
+        }
+      });
+    });
+
+    senderInput.addEventListener('keydown', e => { if(e.key === 'Enter') revealBtn.click(); });
+  </script>
+</body>
+</html>
